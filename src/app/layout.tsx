@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Cormorant_Garamond, Great_Vibes, Marcellus, Dancing_Script } from "next/font/google";
 import "./globals.css";
 
@@ -68,7 +69,11 @@ export const viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${cormorant.variable} ${greatVibes.variable} ${dancingScript.variable} ${inter.variable}`}>
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">{children}
+        {/* La fecha límite visible sigue la del panel Celestial (si la amplían, se actualiza sola) */}
+        <Script id="ely-limite-cfg" strategy="beforeInteractive">{`window.ELY_LIMITE={"url": "https://cumple-raul-arguelles-rivera.vercel.app", "base": "2026-12-15", "tz": "America/Phoenix", "viejas": [["15 de diciembre de 2026", "{d} de {mes} de {a}"], ["15 de diciembre", "{d} de {mes}"]]};`}</Script>
+        <Script src="/ely-limite.js" strategy="afterInteractive" />
+      </body>
     </html>
   );
 }
